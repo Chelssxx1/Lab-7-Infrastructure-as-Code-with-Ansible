@@ -1,0 +1,24 @@
+
+PLAY [Deploy rendered configurations] ******************************************
+
+TASK [Apply rendered configuration] ********************************************
+changed: [cat8k]
+
+TASK [Show proposed commands during dry-run] ***********************************
+ok: [cat8k] => 
+  config_result.commands:
+  - banner motd @Lab 7 - Ansible network automation@
+  - logging host 192.0.2.200
+  - interface Loopback10
+  - description Shared lab loopback 10
+  - ip address 192.0.2.10 255.255.255.255
+  - interface Loopback11
+  - description Shared lab loopback 11
+  - ip address 192.0.2.11 255.255.255.255
+  - interface Loopback100
+  - description Cat8k lab loopback
+  - ip address 198.51.100.100 255.255.255.255
+
+PLAY RECAP *********************************************************************
+cat8k                      : ok=2    changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+

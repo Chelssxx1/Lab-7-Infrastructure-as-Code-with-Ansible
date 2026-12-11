@@ -1,0 +1,19 @@
+---
+- name: Deploy rendered configurations
+  hosts: iosxe
+  gather_facts: false
+
+  vars:
+    ansible_command_timeout: 60
+
+  tasks:
+    - name: Apply rendered configuration
+      cisco.ios.ios_config:
+        src: "{{ playbook_dir }}/../data/rendered/{{ inventory_hostname }}.cfg"
+        diff_against: running
+      register: config_result
+
+    - name: Show proposed commands during dry-run
+      ansible.builtin.debug:
+        var: config_result.commands
+      when: ansible_check_mode

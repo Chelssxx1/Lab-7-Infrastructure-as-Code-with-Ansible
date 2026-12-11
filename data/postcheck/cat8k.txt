@@ -1,0 +1,30 @@
+show ip interface brief | include Loopback
+Loopback10             192.0.2.10      YES manual up                    up      
+Loopback11             192.0.2.11      YES manual up                    up      
+Loopback100            198.51.100.100  YES manual up                    up      
+Loopback4101           10.41.1.1       YES other  up                    up      
+Loopback4102           10.41.2.1       YES other  up                    up      
+Loopback4200           10.42.0.1       YES manual up                    up
+
+show running-config | section Loopback
+interface Loopback10
+ description Shared lab loopback 10
+ ip address 192.0.2.10 255.255.255.255
+interface Loopback11
+ description Shared lab loopback 11
+ ip address 192.0.2.11 255.255.255.255
+interface Loopback100
+ description Cat8k lab loopback
+ ip address 198.51.100.100 255.255.255.255
+interface Loopback4101
+ description Gestion - creada por RESTCONF (proyecto DevNet)
+ ip address 10.41.1.1 255.255.255.255
+interface Loopback4102
+ description Monitoreo - creada por RESTCONF (proyecto DevNet)
+ ip address 10.41.2.1 255.255.255.255
+interface Loopback4200
+ description Creada por Ansible (proyecto DevNet)
+ ip address 10.42.0.1 255.255.255.255
+ neighbor 10.10.20.149 update-source Loopback4102
+ neighbor 10.41.1.2 update-source Loopback4102
+ neighbor 10.41.2.2 update-source Loopback4102

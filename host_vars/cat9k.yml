@@ -1,0 +1,7 @@
+hostname: lab7-cat9k
+
+loopbacks_host:
+  - name: Loopback101
+    description: Cat9k lab loopback
+    address: "198.51.100.101"
+    netmask: "255.255.255.255"

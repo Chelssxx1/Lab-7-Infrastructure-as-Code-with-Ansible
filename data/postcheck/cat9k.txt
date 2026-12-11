@@ -1,0 +1,35 @@
+show ip interface brief | include Loopback
+Loopback10             192.0.2.10      YES manual up                    up      
+Loopback11             192.0.2.11      YES manual up                    up      
+Loopback101            198.51.100.101  YES manual up                    up      
+Loopback900            10.90.1.1       YES other  up                    up      
+Loopback2301           10.230.1.1      YES other  up                    up      
+Loopback2302           10.230.2.1      YES other  up                    up      
+Loopback2303           10.27.13.1      YES other  up                    up      
+Loopback2304           10.230.3.1      YES other  up                    up
+
+show running-config | section Loopback
+interface Loopback10
+ description Shared lab loopback 10
+ ip address 192.0.2.10 255.255.255.255
+interface Loopback11
+ description Shared lab loopback 11
+ ip address 192.0.2.11 255.255.255.255
+interface Loopback101
+ description Cat9k lab loopback
+ ip address 198.51.100.101 255.255.255.255
+interface Loopback900
+ description Created_Netconf
+ ip address 10.90.1.1 255.255.255.255
+interface Loopback2301
+ description My first RESTCONF loopback
+ ip address 10.230.1.1 255.255.255.0
+interface Loopback2302
+ description My first RESTCONF loopback
+ ip address 10.230.2.1 255.255.255.0
+interface Loopback2303
+ description My first RESTCONF loopback
+ ip address 10.27.13.1 255.255.255.0
+interface Loopback2304
+ description My 2304th RESTCONF loopback
+ ip address 10.230.3.1 255.255.255.0

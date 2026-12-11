@@ -1,0 +1,13 @@
+domain_name: lab7.example
+logging_server: "192.0.2.200"
+
+loopbacks_shared:
+  - name: Loopback10
+    description: Shared lab loopback 10
+    address: "192.0.2.10"
+    netmask: "255.255.255.255"
+
+  - name: Loopback11
+    description: Shared lab loopback 11
+    address: "192.0.2.11"
+    netmask: "255.255.255.255"

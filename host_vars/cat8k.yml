@@ -1,0 +1,7 @@
+hostname: lab7-cat8k
+
+loopbacks_host:
+  - name: Loopback100
+    description: Cat8k lab loopback
+    address: "198.51.100.100"
+    netmask: "255.255.255.255"
